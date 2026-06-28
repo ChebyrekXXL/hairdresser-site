@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>***** ***** | Перукар-стиліст</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fafafa;
+    color:#222;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 2px 20px rgba(0,0,0,.05);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#b8860b;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#b8860b;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+section{
+    padding:100px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:#222;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about-text h3{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#b8860b;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.stat{
+    background:white;
+    text-align:center;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.stat h3{
+    color:#b8860b;
+    font-size:40px;
+}
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.review{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.price-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.price-table th{
+    background:#b8860b;
+    color:white;
+    padding:20px;
+}
+
+.price-table td{
+    padding:20px;
+    border-bottom:1px solid #eee;
+}
+
+.contact{
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+.contact h2{
+    margin-bottom:30px;
+}
+
+.contact p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+footer{
+    background:#000;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:40px;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+nav ul{
+    display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">***** *****</div>
+
+<ul>
+<li><a href="#about">Про мене</a></li>
+<li><a href="#services">Послуги</a></li>
+<li><a href="#gallery">Галерея</a></li>
+<li><a href="#prices">Ціни</a></li>
+<li><a href="#contact">Контакти</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+
+<h1>***** *****</h1>
+
+<p>
+Професійний перукар-стиліст.
+Стрижки, фарбування та створення образів,
+які підкреслюють вашу красу.
+</p>
+
+<a href="#contact" class="btn">
+Записатися зараз
+</a>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+
+<div class="section-title">
+<h2>Про мене</h2>
+</div>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80">
+
+<div class="about-text">
+
+<h3>Ваш персональний стиліст</h3>
+
+<p>
+Більше 10 років допомагаю клієнтам
+створювати стильні образи та доглядати
+за волоссям на професійному рівні.
+</p>
+
+<br>
+
+<p>
+Індивідуальний підхід, сучасні техніки,
+якісні матеріали та любов до своєї справи.
+</p>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Послуги</h2>
+</div>
+
+<div class="services">
+
+<div class="card">
+<h3>✂ Жіночі стрижки</h3>
+<p>Сучасні та класичні зачіски.</p>
+</div>
+
+<div class="card">
+<h3>💈 Чоловічі стрижки</h3>
+<p>Стильні рішення для будь-якого віку.</p>
+</div>
+
+<div class="card">
+<h3>🎨 Фарбування</h3>
+<p>Balayage, Airtouch, мелірування.</p>
+</div>
+
+<div class="card">
+<h3>💇 Укладання</h3>
+<p>Весільні та вечірні образи.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Мої роботи</h2>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=900&q=80">
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Чому мене обирають</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>10+</h3>
+<p>Років досвіду</p>
+</div>
+
+<div class="stat">
+<h3>500+</h3>
+<p>Задоволених клієнтів</p>
+</div>
+
+<div class="stat">
+<h3>100%</h3>
+<p>Індивідуальний підхід</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Онлайн запис</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Відгуки</h2>
+</div>
+
+<div class="testimonials">
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>Найкращий майстер. Результат перевершив очікування.</p>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>Дуже уважний підхід та чудова атмосфера.</p>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>Тепер ходжу тільки сюди.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="prices">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Ціни</h2>
+</div>
+
+<table class="price-table">
+
+<tr>
+<th>Послуга</th>
+<th>Ціна</th>
+</tr>
+
+<tr>
+<td>Жіноча стрижка</td>
+<td>від 500 грн</td>
+</tr>
+
+<tr>
+<td>Чоловіча стрижка</td>
+<td>від 300 грн</td>
+</tr>
+
+<tr>
+<td>Фарбування</td>
+<td>від 1200 грн</td>
+</tr>
+
+<tr>
+<td>Укладання</td>
+<td>від 600 грн</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+
+<h2>Контакти</h2>
+
+<p>📞 +380 *** ** **</p>
+
+<p>📍 Запоріжжя</p>
+
+<p>🕒 Пн-Сб 09:00–19:00</p>
+
+<p>Instagram | Telegram</p>
+
+</section>
+
+<footer>
+© 2026 ***** ***** | Усі права захищені
+</footer>
+
+</body>
+</html>
